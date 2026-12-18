@@ -755,7 +755,7 @@
   #printArea .pt { width: 100%; border-collapse: collapse; }
   #printArea .pt thead { display: table-header-group; }
   #printArea .pt td { padding: 0; vertical-align: top; }
-  #printArea .pi { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; border-bottom: 1.5px solid #111; padding: 0 0 5px; margin-bottom: 12px; font-size: 10.5pt; }
+  #printArea .pi { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #111; padding: 0 0 5px; margin-bottom: 12px; font-size: 10.5pt; }
   #printArea .pi .ttl { font-family: 'Noto Serif TC', serif; font-weight: 700; }
   #printArea .pi .ttl small { font-family: 'DM Sans','Noto Sans TC',sans-serif; font-weight: 400; color: #555; margin-left: 6px; font-size: 8.5pt; }
   #printArea .pi .f { display: inline-block; min-width: 4.5em; border-bottom: 1px solid #111; padding: 0 6px; margin: 0 10px 0 3px; text-align: center; }
@@ -770,7 +770,7 @@
   #printArea .pn { font-weight: 700; color: #8B1E2D; min-width: 1.9em; flex: none; }
   #printArea .pa, #printArea .pe {
     min-height: 84px; line-height: 28px; padding: 0 4px; white-space: pre-wrap; overflow-wrap: anywhere;
-    background: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #9AA5B4 27px, #9AA5B4 28px);
+    background-color: #fff; background-image: linear-gradient(to bottom, rgba(154,165,180,0) 0, rgba(154,165,180,0) 27px, #9AA5B4 27px, #9AA5B4 28px); background-size: 100% 28px; background-repeat: repeat-y;
   }
   #printArea .pe { min-height: 224px; }
   #printArea .pw { break-inside: avoid; margin: 0 0 16px; border-top: 3px solid #8B1E2D; padding-top: 6px; }
@@ -909,6 +909,29 @@ body.previewing .mark-bar{display:none}
 .mm-tip{font-size:.72rem;color:var(--ink-faint);margin:6px 0 0}
 #printArea .pmm{break-inside:avoid;margin:4px 0 10px}
 #printArea .pmm svg{display:block;width:100%;height:auto;border:1px solid #CBD5E1;border-radius:6px}
+/* ===== print fix: ruled lines turning solid black ===== */
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --paper:#fff !important; --paper-line:#E5EAF1 !important; --card:#fff !important; --card-line:#CBD5E1 !important;
+    --ink:#111 !important; --ink-soft:#333 !important; --ink-faint:#666 !important;
+    --red:#8B1E2D !important; --red-soft:#F6E8EB !important; --blue:#123B63 !important; --blue-soft:#EAF1F8 !important;
+    --green:#2F674D !important; --green-soft:#E8F3ED !important; --amber:#B18124 !important; --amber-soft:#FBF3DD !important;
+    --mk-red:#D50000 !important; --mk-hl:rgba(255,60,60,0.38) !important; --shadow:transparent !important;
+  }
+  html, body { background:#fff !important; color:#111 !important; }
+  body::before { display:none !important; }
+  .answer, .para-block .essay {
+    background-color:#fff !important;
+    background-image:linear-gradient(to bottom, rgba(154,165,180,0) 0, rgba(154,165,180,0) 25px, #9AA5B4 25px, #9AA5B4 26px) !important;
+    background-size:100% 26px !important; background-repeat:repeat-y !important;
+    color:#111 !important; box-shadow:none !important;
+  }
+  .para-block .essay { background-image:linear-gradient(to bottom, rgba(154,165,180,0) 0, rgba(154,165,180,0) 27px, #9AA5B4 27px, #9AA5B4 28px) !important; background-size:100% 28px !important; }
+  #printArea .pa, #printArea .pe { background-color:#fff !important; color:#111 !important; box-shadow:none !important; }
+  #printArea .pa.correction-answer { color:#D50000 !important; }
+  *, *::before, *::after { text-shadow:none !important; }
+}
 </style>
 </head>
 <body>
