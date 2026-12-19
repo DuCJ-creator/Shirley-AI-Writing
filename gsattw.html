@@ -769,9 +769,12 @@
   #printArea .pz { display: flex; gap: 6px; margin-bottom: 2px; }
   #printArea .pn { font-weight: 700; color: #8B1E2D; min-width: 1.9em; flex: none; }
   #printArea .pa, #printArea .pe {
-    min-height: 84px; line-height: 28px; padding: 0 4px; white-space: pre-wrap; overflow-wrap: anywhere;
-    background-color: #fff; background-image: linear-gradient(to bottom, rgba(154,165,180,0) 0, rgba(154,165,180,0) 27px, #9AA5B4 27px, #9AA5B4 28px); background-size: 100% 28px; background-repeat: repeat-y;
+    position: relative; overflow: hidden; background: none !important;
+    min-height: 84px; line-height: 28px;
   }
+  #printArea .pa .rl, #printArea .pe .rl { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+  #printArea .pa .rl i, #printArea .pe .rl i { display: block; height: 28px; border-bottom: 1px solid #9AA5B4; box-sizing: border-box; }
+  #printArea .pa .tx, #printArea .pe .tx { position: relative; padding: 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
   #printArea .pe { min-height: 224px; }
   #printArea .pw { break-inside: avoid; margin: 0 0 16px; border-top: 3px solid #8B1E2D; padding-top: 6px; }
   #printArea .pwt { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 12pt; margin-bottom: 6px; }
@@ -922,12 +925,9 @@ body.previewing .mark-bar{display:none}
   html, body { background:#fff !important; color:#111 !important; }
   body::before { display:none !important; }
   .answer, .para-block .essay {
-    background-color:#fff !important;
-    background-image:linear-gradient(to bottom, rgba(154,165,180,0) 0, rgba(154,165,180,0) 25px, #9AA5B4 25px, #9AA5B4 26px) !important;
-    background-size:100% 26px !important; background-repeat:repeat-y !important;
-    color:#111 !important; box-shadow:none !important;
+    background:none !important; background-image:none !important;
+    border-bottom:1px solid #9AA5B4 !important; color:#111 !important; box-shadow:none !important;
   }
-  .para-block .essay { background-image:linear-gradient(to bottom, rgba(154,165,180,0) 0, rgba(154,165,180,0) 27px, #9AA5B4 27px, #9AA5B4 28px) !important; background-size:100% 28px !important; }
   #printArea .pa, #printArea .pe { background-color:#fff !important; color:#111 !important; box-shadow:none !important; }
   #printArea .pa.correction-answer { color:#D50000 !important; }
   *, *::before, *::after { text-shadow:none !important; }
@@ -2291,6 +2291,7 @@ body.previewing .mark-bar{display:none}
     w:['三、寫作篇', 'Writing']
   };
 
+  function ruled(cls, n, inner){ return '<div class="'+cls+'"><div class="rl" aria-hidden="true">'+'<i></i>'.repeat(n)+'</div><div class="tx">'+inner+'</div></div>'; }
   function buildPrint(){
     const area = document.getElementById('printArea');
     const sheet = document.getElementById('pvSheet');
@@ -2321,7 +2322,7 @@ body.previewing .mark-bar{display:none}
           r.paras.forEach(pa=>{
             const n = countWords(editorText(pa.ed));
             html += '<div class="pwl"><b>'+pa.name+'（約 '+pa.lo+'–'+pa.hi+' 字）</b>　'+pa.taskZh+'<span class="en">'+pa.taskEn+'</span></div>' +
-                    '<div class="pe">'+editorHtml(pa.ed)+'</div>' +
+                    ruled('pe',60,editorHtml(pa.ed)) +
                     '<div class="pwc">字數 Words: '+n+'（目標 Target '+pa.lo+'–'+pa.hi+'）</div>';
           });
           html += '</div>';
@@ -2344,9 +2345,9 @@ body.previewing .mark-bar{display:none}
           const fbHtml = r.feedback && r.feedback.classList.contains('show') ? r.feedback.innerHTML : '';
           const revHtml = r.revision && editorText(r.revision).trim() ? editorHtml(r.revision) : '';
           html += '<div class="pq"><div class="pz"><span class="pn">'+escHtml(String(r.num))+(typeof r.num==='number' ? '.' : '')+'</span><span>'+r.zh+'</span></div>' +
-                  '<div class="pa">'+editorHtml(r.ed)+'</div>' +
+                  ruled('pa',40,editorHtml(r.ed)) +
                   (fbHtml ? '<div class="pwc">'+fbHtml+'</div>' : '') +
-                  (revHtml ? '<div class="pwc"><b>修正版 Revised Version:</b><div class="pa correction-answer show">'+revHtml+'</div></div>' : '') +
+                  (revHtml ? '<div class=\"pwc\"><b>修正版 Revised Version:</b>'+ruled('pa correction-answer show',40,revHtml)+'</div>' : '') +
                   (r.ref ? '<details class="pwc"><summary><b>查看參考答案 Show Reference Answer</b></summary>'+escHtml(r.ref)+'</details>' : '') +
                   '</div>';
         });
